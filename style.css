@@ -1,0 +1,195 @@
+/* Phase 333 — moved off Cargo, December 2026
+   Font note: ROM Condensed and Diatype were Cargo-licensed fonts and can't come with the site.
+   Stand-ins below: Barlow Condensed (for ROM Condensed) and Inter (for Diatype). Swap in --cond / --sans if you buy licences. */
+
+@font-face {
+  font-family: "Interlope";
+  src: url("/assets/Interlope-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --grey: #343434;
+  --white: #fff;
+  --soft: rgba(243, 239, 239, 0.75);
+  --blackletter: "UnifrakturMaguntia", serif;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --sans: "Inter", Arial, sans-serif;
+  --script: "Interlope", cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background: var(--grey);
+  color: var(--white);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ---------- Home ---------- */
+
+body.home { background: var(--black); overflow: hidden; }
+
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  z-index: 0;
+}
+
+.home main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.home h1 {
+  font-family: var(--blackletter);
+  font-weight: 400;
+  font-size: clamp(4rem, 18vw, 12rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.enter {
+  margin-top: 1.5rem;
+  font-family: var(--cond);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+  text-decoration: none;
+}
+.enter:hover { font-style: italic; font-weight: 300; }
+
+/* ---------- Form + privacy ---------- */
+
+.panel {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1.5rem 6rem;
+}
+
+.inner { width: 100%; max-width: 440px; }
+
+.mission {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3.5rem;
+}
+
+.signup-title {
+  font-family: var(--cond);
+  font-weight: 500;
+  font-size: 1.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+form { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 1.5rem; }
+
+input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 0.6rem 0;
+  text-align: center;
+  outline: none;
+  border-radius: 0;
+}
+input::placeholder { color: rgba(255, 255, 255, 0.45); }
+input:focus { border-bottom-color: var(--white); }
+
+button {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--white);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+button:hover { background: var(--white); color: var(--grey); }
+
+.terms {
+  display: inline-block;
+  font-family: var(--cond);
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.touch {
+  display: block;
+  margin-top: 1.75rem;
+  font-family: var(--script);
+  font-size: 1.3rem;
+}
+.touch a { text-underline-offset: 3px; }
+
+.privacy-copy {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  letter-spacing: 0.1em;
+}
+.privacy-copy p + p { margin-top: 1.25rem; }
+.back { display: inline-block; margin-top: 2.5rem; font-family: var(--cond); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--soft); text-decoration: none; }
+.back:hover { font-style: italic; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--cond);
+  font-weight: 300;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--white);
+}
+.site-footer svg { width: 12px; height: 12px; display: block; }
+.site-footer a { display: inline-flex; opacity: 0.85; }
+.site-footer a:hover { opacity: 1; }
